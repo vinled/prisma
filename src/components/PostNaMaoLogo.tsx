@@ -2,7 +2,8 @@ import React from 'react';
 
 export function PostNaMaoLogo({ className = "h-10 w-auto", forceLight = false }: { className?: string; forceLight?: boolean }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 130" className={className}>
+    <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 130" className={className}>
+      <title>PostNaMão</title>
       <g transform="translate(10, 5)">
         {/* Hand - Back Fingers */}
         <rect x="70" y="35" width="22" height="14" rx="7" fill="#0b2136" transform="rotate(-20 70 35)" className={forceLight ? undefined : "dark:fill-slate-100"} />
