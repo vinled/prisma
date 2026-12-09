@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 export default async function handler(req: any, res: any) {
   // CORS Headers
@@ -68,12 +68,43 @@ export default async function handler(req: any, res: any) {
       apiKey: apiKey,
     });
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.6-flash",
-      contents: promptText,
-    });
+    // Usa modelo rápido com thinking mínimo para evitar demoras de ~20s em legendas curtas,
+    // com fallback automático caso o modelo principal esteja indisponível.
+    const candidateModels = [
+      process.env.GEMINI_MODEL?.trim(),
+      "gemini-3.5-flash-lite",
+      "gemini-3.8-flash",
+    ].filter((m, idx, arr): m is string => Boolean(m) && arr.indexOf(m) === idx);
 
-    res.status(200).json({ caption: response.text });
+    let captionText = "";
+    let lastError: unknown = null;
+
+    for (const model of candidateModels) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: promptText,
+          config: {
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+            maxOutputTokens: 600,
+            temperature: 0.7,
+          },
+        });
+        if (response.text && response.text.trim()) {
+          captionText = response.text.trim();
+          break;
+        }
+      } catch (err) {
+        lastError = err;
+        console.warn(`Falha no modelo ${model}, tentando fallback...`, err);
+      }
+    }
+
+    if (!captionText) {
+      throw lastError || new Error("Não foi possível gerar a legenda com a IA.");
+    }
+
+    res.status(200).json({ caption: captionText });
   } catch (error: any) {
     console.error("API error:", error);
     res.status(500).json({ error: error.message || "Erro interno na API." });
