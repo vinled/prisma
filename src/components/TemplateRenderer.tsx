@@ -7,6 +7,7 @@ import { BoldTemplate } from '../templates/BoldTemplate';
 import { ElegantTemplate } from '../templates/ElegantTemplate';
 import { MinimalistTemplate } from '../templates/MinimalistTemplate';
 import { MyWayTemplate } from '../templates/MyWayTemplate';
+import { RepasseTemplate } from '../templates/RepasseTemplate';
 
 interface TemplateRendererProps extends TemplateProps {
   templateId: TemplateId;
@@ -36,6 +37,9 @@ export function TemplateRenderer({ templateId, details, image, logo, aspectRatio
       break;
     case 'myway':
       TemplateComponent = <MyWayTemplate details={details} image={safeImage} logo={safeLogo} aspectRatio={aspectRatio} brandKit={brandKit} options={options} userPlan={userPlan} />;
+      break;
+    case 'repasse':
+      TemplateComponent = <RepasseTemplate details={details} image={safeImage} logo={safeLogo} aspectRatio={aspectRatio} brandKit={brandKit} options={options} userPlan={userPlan} />;
       break;
   }
 

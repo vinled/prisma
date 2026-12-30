@@ -797,7 +797,7 @@ const handleDownload = async () => {
                   )}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {['Nenhum', 'VENDIDO', 'EXCLUSIVIDADE', 'BAIXOU O VALOR', 'OPORTUNIDADE', 'PORTEIRA FECHADA'].map(selo => {
+                  {['Nenhum', 'REPASSE', 'VENDIDO', 'EXCLUSIVIDADE', 'BAIXOU O VALOR', 'OPORTUNIDADE', 'PORTEIRA FECHADA'].map(selo => {
                     const isNenhum = selo === 'Nenhum';
                     const isActive = isNenhum ? seloAtivo === '' : seloAtivo === selo;
                     return (
@@ -822,7 +822,7 @@ const handleDownload = async () => {
             {/* Ajustes Tab */}
             {openSecondaryTool === 'ajustes' && (
               <div className="space-y-4">
-                {['modern', 'elegant', 'luxury', 'bold', 'minimalist', 'myway'].includes(selectedTemplate) ? (
+                {['modern', 'elegant', 'luxury', 'bold', 'minimalist', 'myway', 'repasse'].includes(selectedTemplate) ? (
                   <>
                     <div>
                       <div className="flex justify-between text-xs text-gray-600 dark:text-zinc-400 mb-1.5 font-medium">

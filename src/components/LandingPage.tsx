@@ -21,7 +21,7 @@ interface LandingPageProps {
   onSignUpClick: () => void;
 }
 
-type StyleKey = 'moderno' | 'vidro' | 'editorial' | 'navy' | 'preco' | 'minimal';
+type StyleKey = 'moderno' | 'vidro' | 'editorial' | 'navy' | 'preco' | 'minimal' | 'repasse';
 type FormatKey = 'feed' | 'story';
 
 const steps = [
@@ -33,7 +33,7 @@ const steps = [
   {
     icon: LayoutTemplate,
     title: 'Escolha o estilo e sua marca',
-    text: 'Troque entre 6 layouts prontos com 1 clique. Seu logo, CRECI e WhatsApp entram automaticamente.',
+    text: 'Troque entre 7 layouts prontos com 1 clique. Seu logo, CRECI e WhatsApp entram automaticamente.',
   },
   {
     icon: Download,
@@ -49,6 +49,7 @@ const styleOptions: { key: StyleKey; label: string; desc: string }[] = [
   { key: 'navy', label: '04. Faixa Navy', desc: 'Rodapé estruturado azul marinho' },
   { key: 'preco', label: '05. Destaque Preço', desc: 'Etiqueta de valor em primeiro plano' },
   { key: 'minimal', label: '06. Minimalista', desc: 'Foto protagonista + dados discretos' },
+  { key: 'repasse', label: '07. Repasse', desc: 'Ágio e parcela lado a lado' },
 ];
 
 const testimonials = [
@@ -264,6 +265,37 @@ export function LandingPage({ onLoginClick, onSignUpClick }: LandingPageProps) {
                 <p className="font-semibold">Marina Costa</p>
                 <p>CRECI 241.890-F</p>
               </div>
+            </div>
+          </div>
+        );
+
+      case 'repasse':
+        return (
+          <div className="absolute inset-0 flex flex-col justify-between">
+            <div className="p-4">
+              <span className="rounded-full bg-[#E8B06A] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#072B27]">
+                Repasse
+              </span>
+            </div>
+            <div className="bg-[#072B27] p-4 text-[#FAF6EE] sm:p-5">
+              <p className="text-sm font-extrabold">Gran Village Maracanaú</p>
+              <p className="text-[11px] text-[#FAF6EE]/75">Pajuçara • Maracanaú/CE</p>
+              <div className="mt-2.5 flex items-stretch gap-3 border-t border-white/15 pt-2.5">
+                <div className="flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#E8B06A]">Ágio</p>
+                  <p className="text-xl font-extrabold leading-tight">R$ 45.000</p>
+                </div>
+                <div className="w-px bg-white/20" />
+                <div className="flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#E8B06A]">Parcela mensal</p>
+                  <p className="text-xl font-extrabold leading-tight">
+                    R$ 968<span className="text-xs font-semibold text-[#FAF6EE]/70">/mês</span>
+                  </p>
+                </div>
+              </div>
+              <p className="mt-2 border-t border-white/15 pt-2 text-[11px] text-[#FAF6EE]/80">
+                Marina Costa • CRECI 241.890-F • (13) 99123-4567
+              </p>
             </div>
           </div>
         );
@@ -638,7 +670,7 @@ export function LandingPage({ onLoginClick, onSignUpClick }: LandingPageProps) {
                   Teste agora sem criar conta
                 </p>
                 <h2 className="text-balance mt-2 text-3xl font-extrabold tracking-tight text-[#002040] sm:text-4xl">
-                  6 estilos prontos para Feed e Story.
+                  7 estilos prontos para Feed e Story.
                 </h2>
                 <p className="mt-2 text-base text-[#667085]">
                   Clique nos estilos abaixo e alterne entre Feed (4:5) e Story (9:16) para ver como

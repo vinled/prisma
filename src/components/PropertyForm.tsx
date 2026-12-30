@@ -43,6 +43,8 @@ export function PropertyForm({ details, brandKit, onChange }: PropertyFormProps)
       details.bathrooms ||
       details.propertyCode ||
       details.previousPrice ||
+      details.entry_price ||
+      details.installment_price ||
       details.porteiraFechada ||
       details.state ||
       details.leisureArea ||
@@ -105,6 +107,7 @@ export function PropertyForm({ details, brandKit, onChange }: PropertyFormProps)
     Boolean(details.bathrooms),
     Boolean(details.propertyCode),
     Boolean(details.previousPrice),
+    Boolean(details.entry_price || details.installment_price),
     Boolean(details.porteiraFechada),
     Boolean(details.leisureArea),
     Boolean(details.amenities && details.amenities.length > 0),
@@ -403,6 +406,46 @@ export function PropertyForm({ details, brandKit, onChange }: PropertyFormProps)
                       Porteira Fechada (Mobiliado)
                     </span>
                   </label>
+                </div>
+                {/* Repasse: ágio/entrada + parcela (usados pelo estilo Repasse) */}
+                <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <div>
+                    <label className={labelClass}>Rótulo da entrada</label>
+                    <select
+                      name="entry_label"
+                      value={details.entry_label || 'Ágio'}
+                      onChange={handleChange}
+                      className={inputClass}
+                    >
+                      <option value="Ágio">Ágio</option>
+                      <option value="Entrada">Entrada</option>
+                      <option value="Chaves">Chaves</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>Valor do ágio/entrada (repasse)</label>
+                    <input
+                      type="text"
+                      name="entry_price"
+                      inputMode="numeric"
+                      value={details.entry_price || ''}
+                      onChange={handlePriceChange}
+                      placeholder="Ex.: R$ 45.000"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Parcela mensal (repasse)</label>
+                    <input
+                      type="text"
+                      name="installment_price"
+                      inputMode="numeric"
+                      value={details.installment_price || ''}
+                      onChange={handlePriceChange}
+                      placeholder="Ex.: R$ 968"
+                      className={inputClass}
+                    />
+                  </div>
                 </div>
               </div>
             ) : (

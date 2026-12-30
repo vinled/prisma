@@ -7,6 +7,9 @@ export interface PropertyDetails {
   title: string; // chamadas (opcional)
   price: string;
   previousPrice?: string;
+  entry_price?: string; // Ágio/entrada do repasse
+  entry_label?: string; // Rótulo do valor de entrada: Ágio, Entrada ou Chaves
+  installment_price?: string; // Parcela mensal do repasse
   porteiraFechada?: boolean;
   neighborhood: string;
   city: string;
@@ -28,7 +31,7 @@ export interface PropertyDetails {
   editor_meta?: { revision: string; updatedAt: number; applyBrandKit?: boolean; step?: 1 | 2 | 3 | 4 };
 }
 
-export type TemplateId = 'modern' | 'luxury' | 'bold' | 'elegant' | 'minimalist' | 'myway';
+export type TemplateId = 'modern' | 'luxury' | 'bold' | 'elegant' | 'minimalist' | 'myway' | 'repasse';
 export type AspectRatioId = 'feed' | 'story';
 
 export interface BrandKit {
