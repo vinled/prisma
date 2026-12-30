@@ -2,11 +2,12 @@ import React from 'react';
 import { PriceDisplay } from './PriceDisplay';
 import { TemplateProps } from '../types';
 import { BedDouble, Bath, Car, Maximize, MapPin, MessageCircle, Sparkles } from 'lucide-react';
-import { formatLocation } from '../utils/formatters';
+import { formatLocation, formatWhatsapp } from '../utils/formatters';
+import { BrandSignature } from './BrandSignature';
 
 export function ModernTemplate({ details, image, logo, aspectRatio, brandKit, options }: TemplateProps) {
   const locationString = formatLocation(details.neighborhood, details.city, details.state);
-  const whatsapp = details.whatsapp || brandKit?.whatsapp;
+  const whatsapp = formatWhatsapp(details.whatsapp || brandKit?.whatsapp);
   
   const allTags = [...(details.amenities || []), ...(details.differentials || [])];
   const topTags = allTags.slice(0, 5);
@@ -97,11 +98,12 @@ export function ModernTemplate({ details, image, logo, aspectRatio, brandKit, op
 
       {/* Top Bar: Logo & WhatsApp */}
       <div className={`absolute top-0 left-0 w-full flex justify-between items-start ${aspectRatio === 'story' ? 'p-[86px]' : 'p-[65px]'} z-10`}>
-        {logo ? (
-          <img src={logo} alt="Logo" style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left top' }} className={`object-contain ${aspectRatio === 'story' ? 'max-h-[130px]' : 'max-h-[86px]'} drop-shadow-md`} />
-        ) : (
-          <div /> // Spacer if no logo
-        )}
+        <div className="flex flex-col items-start gap-[16px]">
+          {logo && (
+            <img src={logo} alt="Logo" style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left top' }} className={`object-contain ${aspectRatio === 'story' ? 'max-h-[130px]' : 'max-h-[86px]'} drop-shadow-md`} />
+          )}
+          <BrandSignature brandKit={brandKit} aspectRatio={aspectRatio} />
+        </div>
         
         {whatsapp?.trim() && (
           <div className={`flex items-center space-x-[16px] bg-black/30 backdrop-blur-md ${aspectRatio === 'story' ? 'px-[43px] py-[22px]' : 'px-[32px] py-[16px]'} rounded-[540px] text-white border border-white/10 shadow-sm`}>
