@@ -94,12 +94,35 @@ const templates: { id: TemplateId; name: string; tag?: string; preview: React.Re
       </div>
     )
   },
+  {
+    id: 'repasse',
+    name: 'Repasse',
+    tag: 'Novo',
+    preview: (
+      <div className="w-full h-16 bg-stone-800 relative overflow-hidden rounded-lg mb-2">
+        <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-[#E8B06A] text-[7px] font-black text-[#072B27] uppercase">
+          Repasse
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 bg-[#072B27] p-1.5 flex items-end justify-between gap-1">
+          <div className="space-y-1">
+            <div className="w-6 h-1 bg-[#E8B06A] rounded-full" />
+            <div className="w-8 h-1.5 bg-[#FAF6EE] rounded-full" />
+          </div>
+          <div className="w-px h-5 bg-white/25" />
+          <div className="space-y-1">
+            <div className="w-6 h-1 bg-[#E8B06A] rounded-full" />
+            <div className="w-8 h-1.5 bg-[#FAF6EE] rounded-full" />
+          </div>
+        </div>
+      </div>
+    )
+  },
 ];
 
 export function TemplateSelector({ selected, onSelect }: TemplateSelectorProps) {
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
         {templates.map((tpl) => {
           const isSelected = selected === tpl.id;
           return (
