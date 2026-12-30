@@ -2,11 +2,12 @@ import React from 'react';
 import { PriceDisplay } from './PriceDisplay';
 import { TemplateProps } from '../types';
 import { BedDouble, Bath, Car, Maximize, MapPin, Phone, Sparkles } from 'lucide-react';
-import { formatLocation } from '../utils/formatters';
+import { formatLocation, formatWhatsapp } from '../utils/formatters';
+import { BrandSignature } from './BrandSignature';
 
 export function LuxuryTemplate({ details, image, logo, aspectRatio, brandKit, options, userPlan }: TemplateProps) {
   const locationString = formatLocation(details.neighborhood, details.city, details.state);
-  const whatsapp = details.whatsapp || brandKit?.whatsapp;
+  const whatsapp = formatWhatsapp(details.whatsapp || brandKit?.whatsapp);
   
   const allTags = [...(details.amenities || []), ...(details.differentials || [])];
   const topTags = allTags.slice(0, 5);
@@ -80,14 +81,17 @@ export function LuxuryTemplate({ details, image, logo, aspectRatio, brandKit, op
         
         {/* Top Bar: Logo e WhatsApp */}
         <div className="flex justify-between items-center w-full mb-[4px]">
-          {logo ? (
-            <img 
-              src={logo} 
-              alt="Logo" 
-              className="object-contain max-h-[64px] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]" 
-              style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left center' }} 
-            />
-          ) : <div />}
+          <div className="flex flex-col items-start gap-[14px]">
+            {logo && (
+              <img
+                src={logo}
+                alt="Logo"
+                className="object-contain max-h-[64px] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
+                style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left center' }}
+              />
+            )}
+            <BrandSignature brandKit={brandKit} aspectRatio={aspectRatio} />
+          </div>
           {whatsapp?.trim() && (
             <div className={`flex items-center text-white/95 font-medium tracking-wide bg-black/40 backdrop-blur-md border border-white/15 rounded-full ${isStory ? 'px-[22px] py-[8px] text-[22px]' : 'px-[16px] py-[6px] text-[17px]'} shadow-md`}>
               <Phone className={`${iconSize} mr-[8px] text-emerald-400 opacity-100`} />

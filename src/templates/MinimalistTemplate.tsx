@@ -2,11 +2,12 @@ import React from 'react';
 import { PriceDisplay } from './PriceDisplay';
 import { TemplateProps } from '../types';
 import { MapPin, Phone, Maximize, BedDouble, Bath, Car, Sparkles } from 'lucide-react';
-import { formatLocation } from '../utils/formatters';
+import { formatLocation, formatWhatsapp } from '../utils/formatters';
+import { BrandSignature } from './BrandSignature';
 
 export function MinimalistTemplate({ details, image, logo, aspectRatio, brandKit, options }: TemplateProps) {
   const locationString = formatLocation(details.neighborhood, details.city, details.state);
-  const whatsapp = details.whatsapp || brandKit?.whatsapp;
+  const whatsapp = formatWhatsapp(details.whatsapp || brandKit?.whatsapp);
   
   const allTags = [...(details.amenities || []), ...(details.differentials || [])];
   const topTags = allTags.slice(0, 5);
@@ -36,11 +37,14 @@ export function MinimalistTemplate({ details, image, logo, aspectRatio, brandKit
         
         {/* Top bar with Logo and WhatsApp */}
         <div className="absolute top-[65px] left-[65px] right-[65px] flex justify-between items-start">
-          {logo && (
-            <div className="max-w-[324px] max-h-[130px] flex justify-start items-start">
-              <img src={logo} alt="Logo" className="object-contain max-h-[86px] drop-shadow-md" style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left top' }} />
-            </div>
-          )}
+          <div className="flex flex-col items-start gap-[16px]">
+            {logo && (
+              <div className="max-w-[324px] max-h-[130px] flex justify-start items-start">
+                <img src={logo} alt="Logo" className="object-contain max-h-[86px] drop-shadow-md" style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left top' }} />
+              </div>
+            )}
+            <BrandSignature brandKit={brandKit} aspectRatio={aspectRatio} />
+          </div>
           {whatsapp?.trim() && (
              <div className="flex items-center text-gray-900 bg-white px-[32px] py-[16px] rounded-[32px] shadow-md border border-gray-200/90">
               <Phone className="w-[43px] h-[43px] mr-[16px]" style={{ color: primaryColor }} />

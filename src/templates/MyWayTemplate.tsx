@@ -1,10 +1,11 @@
 import React from 'react';
 import { TemplateProps } from '../types';
 import { ChevronRight, MessageCircle, Sparkles } from 'lucide-react';
-import { formatLocation } from '../utils/formatters';
+import { formatLocation, formatWhatsapp } from '../utils/formatters';
+import { BrandSignature } from './BrandSignature';
 
 export function MyWayTemplate({ details, image, logo, aspectRatio, brandKit, options }: TemplateProps) {
-  const whatsapp = details.whatsapp || brandKit?.whatsapp;
+  const whatsapp = formatWhatsapp(details.whatsapp || brandKit?.whatsapp);
   
   const gradientOpacity = options?.gradientOpacity ?? 60;
   const imagePositionX = options?.imagePositionX ?? 50;
@@ -167,10 +168,11 @@ export function MyWayTemplate({ details, image, logo, aspectRatio, brandKit, opt
       {/* Top Bar: Logo & WhatsApp */}
       <div className={`absolute top-0 left-0 w-full ${isStory ? 'p-[86px]' : 'p-[64px]'} z-10`}>
         {/* Logo Center */}
-        <div className="absolute top-[64px] left-0 w-full flex justify-center items-start z-10 pointer-events-none">
+        <div className="absolute top-[64px] left-0 w-full flex flex-col justify-start items-center gap-[16px] z-10 pointer-events-none">
           {logo && (
             <img src={logo} alt="Logo" style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'top center' }} className={`object-contain ${isStory ? 'max-h-[160px]' : 'max-h-[120px]'} drop-shadow-md`} />
           )}
+          <BrandSignature brandKit={brandKit} aspectRatio={aspectRatio} align="center" />
         </div>
 
         {/* WhatsApp Left */}

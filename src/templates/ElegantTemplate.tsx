@@ -2,11 +2,12 @@ import React from 'react';
 import { PriceDisplay } from './PriceDisplay';
 import { TemplateProps } from '../types';
 import { BedDouble, Bath, Car, Maximize, MapPin, Phone, Sparkles } from 'lucide-react';
-import { formatLocation } from '../utils/formatters';
+import { formatLocation, formatWhatsapp } from '../utils/formatters';
+import { BrandSignature } from './BrandSignature';
 
 export function ElegantTemplate({ details, image, logo, aspectRatio, brandKit, options, userPlan }: TemplateProps) {
   const locationString = formatLocation(details.neighborhood, details.city, details.state);
-  const whatsapp = details.whatsapp || brandKit?.whatsapp;
+  const whatsapp = formatWhatsapp(details.whatsapp || brandKit?.whatsapp);
   
   const allTags = [...(details.amenities || []), ...(details.differentials || [])];
   const topTags = allTags.slice(0, 3);
@@ -41,11 +42,14 @@ export function ElegantTemplate({ details, image, logo, aspectRatio, brandKit, o
 
       {/* Top Bar (Logo and WhatsApp) */}
       <div className={`absolute ${aspectRatio === 'story' ? 'top-10 left-[65px] right-[65px]' : 'top-[49px] left-[49px] right-[49px]'} flex justify-between items-start z-10`}>
-        {logo ? (
-          <div className="max-w-[324px] max-h-[130px] flex justify-start items-start">
-            <img src={logo} alt="Logo" className="object-contain max-h-[86px] drop-shadow-md" style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left top' }} />
-          </div>
-        ) : <div />}
+        <div className="flex flex-col items-start gap-[16px]">
+          {logo && (
+            <div className="max-w-[324px] max-h-[130px] flex justify-start items-start">
+              <img src={logo} alt="Logo" className="object-contain max-h-[86px] drop-shadow-md" style={{ transform: `scale(${(options?.logoSize ?? 100) / 100})`, transformOrigin: 'left top' }} />
+            </div>
+          )}
+          <BrandSignature brandKit={brandKit} aspectRatio={aspectRatio} />
+        </div>
         
         {whatsapp?.trim() && (
           <div className="flex items-center text-white drop-shadow-md">
